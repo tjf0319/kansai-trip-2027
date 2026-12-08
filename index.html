@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>關西 7 天 6 夜自駕行程｜2027 旅遊手冊</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            washi: '#FAF8F5',
+            indigoDeep: '#1B365D',
+            indigoSoft: '#2C4C7C',
+            brick: '#B84A39',
+            brickLight: '#FDF2F0',
+            ink: '#1F2937',
+            muted: '#64748B',
+            line: '#E7E2D8',
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* 隱藏橫向捲軸但保留滑動功能 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    body {
+      background-color: #FAF8F5;
+      color: #1F2937;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* 卡片進場微動畫 */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen pb-12 selection:bg-brick/20 selection:text-indigoDeep">
+
+  <!-- 主容器：限制最大寬度讓電腦觀看也像精緻手機 App -->
+  <div class="max-w-lg mx-auto min-h-screen flex flex-col">
+
+    <!-- 頂部行程總覽卡 -->
+    <header class="px-4 pt-5 pb-3">
+      <div class="bg-indigoDeep text-white rounded-2xl p-5 shadow-md relative overflow-hidden">
+        <!-- 裝飾圓弧 -->
+        <div class="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-white/5 pointer-events-none"></div>
+        <div class="absolute -left-6 -bottom-10 w-24 h-24 rounded-full bg-brick/30 pointer-events-none"></div>
+
+        <div class="relative z-10">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-brick text-white tracking-wide">
+              🚗 7 天 6 夜全程自駕
+            </span>
+            <span class="text-xs text-white/80 font-medium">總里程約 229 km</span>
+          </div>
+
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight mb-1">
+            關西自駕旅遊手冊
+          </h1>
+          <p class="text-sm text-white/85 font-medium mb-4">
+            2027/09/26（日）– 10/02（六）
+          </p>
+
+          <!-- 路線膠囊 -->
+          <div class="bg-white/10 backdrop-blur-sm rounded-xl p-3 border border-white/15">
+            <div class="text-[11px] text-white/70 mb-1 tracking-wider">行程路線</div>
+            <div class="text-xs sm:text-sm font-medium leading-relaxed text-white flex flex-wrap items-center gap-y-1">
+              <span>神戶機場</span>
+              <span class="mx-1.5 text-brick font-bold">→</span>
+              <span>大阪</span>
+              <span class="mx-1.5 text-brick font-bold">→</span>
+              <span>奈良</span>
+              <span class="mx-1.5 text-brick font-bold">→</span>
+              <span>京都</span>
+              <span class="mx-1.5 text-brick font-bold">→</span>
+              <span>箕面</span>
+              <span class="mx-1.5 text-brick font-bold">→</span>
+              <span>神戶</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 置頂可橫向滑動的日期切換標籤 -->
+    <nav class="sticky top-0 z-30 bg-washi/95 backdrop-blur-md border-b border-line px-4 py-2.5 shadow-sm">
+      <div id="tab-container" class="flex items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth">
+        <!-- 由 JS 動態生成標籤 -->
+      </div>
+    </nav>
+
+    <!-- 主要內容區 -->
+    <main id="main-content" class="flex-1 px-4 pt-4 pb-8">
+      <!-- 由 JS 動態渲染 -->
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="px-4 py-6 text-center text-xs text-muted border-t border-line/70 mt-auto">
+      <p>關西 7 天 6 夜自駕行程表｜點擊景點即可開啟 Google Maps 導航</p>
+    </footer>
+  </div>
+
+  <!-- 自訂 Toast 提示（取代 alert） -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-2">
+    <div class="bg-indigoDeep text-white text-sm font-medium px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 whitespace-nowrap">
+      <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+      </svg>
+      <span id="toast-message">已複製到剪貼簿</span>
+    </div>
+  </div>
+
+  <script>
+    // 完整 7 天行程資料
+    const itineraryData = [
+      {
+        id: 'd1',
+        tabLabel: 'D1 9/26',
+        dayTitle: 'Day 1｜9/26（日）',
+        area: '神戶機場 → 大阪',
+        hotel: 'Sarasa Hotel Sinsaibashi',
+        summary: '神戶機場取車 → 天王寺動物園 → 心齋橋逛街入住',
+        stops: [
+          {
+            time: '12:15',
+            name: '神戶機場',
+            query: '神戶機場 Kobe Airport',
+            stay: '停留 1 小時',
+            nextDrive: '約 46 分',
+            type: 'transport'
+          },
+          {
+            time: '14:01',
+            name: '天王寺動物園',
+            query: '天王寺動物園 Tennoji Zoo Osaka',
+            stay: '停留 1.5 小時',
+            nextDrive: '約 16 分',
+            type: 'spot'
+          },
+          {
+            time: '15:47',
+            name: 'Polo Ralph Lauren 心齋橋店',
+            query: 'Polo Ralph Lauren Shinsaibashi Osaka',
+            stay: '停留 1 小時',
+            nextDrive: '約 7 分',
+            type: 'spot'
+          },
+          {
+            time: '16:54',
+            name: 'Sarasa Hotel Sinsaibashi（入住）',
+            query: 'Sarasa Hotel Sinsaibashi Osaka',
+            stay: '當晚住宿',
+            nextDrive: null,
+            type: 'hotel'
+          }
+        ]
+      },
+      {
+        id: 'd2',
+        tabLabel: 'D2 9/27',
+        dayTitle: 'Day 2｜9/27（一）',
+        area: '大阪市區',
+        hotel: 'Sarasa Hotel Sinsaibashi',
+        summary: '難波八阪神社 → 海遊館＆摩天輪 → 通天閣 → 阿倍野展望台',
+        stops: [
+          {
+            time: '08:00',
+            name: 'Sarasa Hotel Sinsaibashi 出發',
+            query: 'Sarasa Hotel Sinsaibashi Osaka',
+            stay: '出發',
+            nextDrive: '約 11 分',
+            type: 'hotel'
+          },
+          {
+            time: '08:11',
+            name: '難波八阪神社',
+            query: '難波八阪神社 Namba Yasaka Jinja',
+            stay: '停留 1 小時',
+            nextDrive: '約 16 分',
+            type: 'spot'
+          },
+          {
+            time: '09:27',
+            name: '海遊館',
+            query: '大阪海遊館 Osaka Aquarium Kaiyukan',
+            stay: '停留 2.5 小時',
+            nextDrive: '約 1 分',
+            note: '提醒：平日多為 10:00 開門',
+            type: 'spot'
+          },
+          {
+            time: '11:59',
+            name: '天保山大摩天輪',
+            query: '天保山大摩天輪 Tempozan Giant Ferris Wheel',
+            stay: '停留 1 小時',
+            nextDrive: '約 19 分',
+            type: 'spot'
+          },
+          {
+            time: '13:18',
+            name: '通天閣',
+            query: '通天閣 Tsutenkaku Osaka',
+            stay: '停留 1 小時',
+            nextDrive: '約 6 分',
+            type: 'spot'
+          },
+          {
+            time: '14:24',
+            name: '阿倍野 HARUKAS 300 展望台',
+            query: '阿倍野 HARUKAS 300 Abeno Harukas',
+            stay: '停留 1 小時',
+            nextDrive: '約 12 分',
+            type: 'spot'
+          },
+          {
+            time: '15:37',
+            name: '返回 Sarasa Hotel Sinsaibashi',
+            query: 'Sarasa Hotel Sinsaibashi Osaka',
+            stay: '當晚住宿',
+            nextDrive: null,
+            type: 'hotel'
+          }
+        ]
+      },
+      {
+        id: 'd3',
+        tabLabel: 'D3 9/28',
+        dayTitle: 'Day 3｜9/28（二）',
+        area: '大阪 → 奈良 → 京都',
+        hotel: '京都普瑞利亞飯店 京都烏丸五條',
+        summary: '大阪城 → 奈良公園 → 伏見稻荷 → 鐵道博物館 → 錦市場',
+        stops: [
+          {
+            time: '08:00',
+            name: 'Sarasa Hotel Sinsaibashi 出發',
+            query: 'Sarasa Hotel Sinsaibashi Osaka',
+            stay: '出發',
+            nextDrive: '約 10 分',
+            type: 'hotel'
+          },
+          {
+            time: '08:10',
+            name: '大阪城',
+            query: '大阪城 Osaka Castle',
+            stay: '停留 1.5 小時',
+            nextDrive: '約 50 分',
+            type: 'spot'
+          },
+          {
+            time: '10:31',
+            name: '奈良公園',
+            query: '奈良公園 Nara Park',
+            stay: '停留 1 小時',
+            nextDrive: '約 54 分',
+            type: 'spot'
+          },
+          {
+            time: '12:25',
+            name: '伏見稻荷大社',
+            query: '伏見稻荷大社 Fushimi Inari Taisha',
+            stay: '停留 1 小時',
+            nextDrive: '約 18 分',
+            type: 'spot'
+          },
+          {
+            time: '13:44',
+            name: '京都鐵道博物館',
+            query: '京都鐵道博物館 Kyoto Railway Museum',
+            stay: '停留 2.5 小時',
+            nextDrive: '約 16 分',
+            type: 'spot'
+          },
+          {
+            time: '16:31',
+            name: '錦市場',
+            query: '京都錦市場 Nishiki Market',
+            stay: '停留 1 小時',
+            nextDrive: '約 8 分',
+            note: '提醒：16:30 後部分攤商陸續收攤',
+            type: 'spot'
+          },
+          {
+            time: '17:39',
+            name: '京都普瑞利亞飯店 京都烏丸五條（入住）',
+            query: '京都普瑞利亞飯店 京都烏丸五條 Hotel Keihan Kyoto Karasuma Gojo',
+            stay: '當晚住宿',
+            nextDrive: null,
+            type: 'hotel'
+          }
+        ]
+      },
+      {
+        id: 'd4',
+        tabLabel: 'D4 9/29',
+        dayTitle: 'Day 4｜9/29（三）',
+        area: '京都 → 大阪箕面',
+        hotel: '大江戶溫泉物語 Premium 箕面觀光飯店',
+        summary: '清水寺 → 金閣寺 → 東映太秦映畫村 → 勝尾寺 → 溫泉飯店',
+        stops: [
+          {
+            time: '08:00',
+            name: '京都普瑞利亞飯店 出發',
+            query: '京都普瑞利亞飯店 京都烏丸五條',
+            stay: '出發',
+            nextDrive: '約 11 分',
+            type: 'hotel'
+          },
+          {
+            time: '08:11',
+            name: '清水寺',
+            query: '京都清水寺 Kiyomizu-dera',
+            stay: '停留 1 小時',
+            nextDrive: '約 32 分',
+            type: 'spot'
+          },
+          {
+            time: '09:44',
+            name: '金閣寺',
+            query: '金閣寺 Kinkaku-ji Kyoto',
+            stay: '停留 1 小時 5 分',
+            nextDrive: '約 12 分',
+            type: 'spot'
+          },
+          {
+            time: '11:02',
+            name: '東映太秦映畫村',
+            query: '東映太秦映畫村 Toei Kyoto Studio Park',
+            stay: '停留 2 小時',
+            nextDrive: '約 1 小時 7 分',
+            type: 'spot'
+          },
+          {
+            time: '14:09',
+            name: '勝尾寺',
+            query: '勝尾寺 Katsuoji Temple Osaka',
+            stay: '停留 1 小時',
+            nextDrive: '約 21 分',
+            type: 'spot'
+          },
+          {
+            time: '15:31',
+            name: '大江戶溫泉物語 Premium 箕面觀光飯店（入住）',
+            query: '大江戶溫泉物語 Premium 箕面觀光飯店 Minoh Kanko Hotel',
+            stay: '當晚住宿',
+            nextDrive: null,
+            type: 'hotel'
+          }
+        ]
+      },
+      {
+        id: 'd5',
+        tabLabel: 'D5 9/30',
+        dayTitle: 'Day 5｜9/30（四）',
+        area: '大阪箕面 → 神戶',
+        hotel: '神戶美利堅公園東方酒店',
+        summary: '北野異人館 → 麵包超人博物館 → 須磨海洋世界 → 神戶港灣樂園',
+        stops: [
+          {
+            time: '09:00',
+            name: '箕面觀光飯店 出發',
+            query: '大江戶溫泉物語 Premium 箕面觀光飯店',
+            stay: '出發',
+            nextDrive: '約 1 小時 1 分',
+            type: 'hotel'
+          },
+          {
+            time: '10:01',
+            name: '北野異人館',
+            query: '神戶北野異人館街 Kitano Ijinkan-gai',
+            stay: '停留 1 小時',
+            nextDrive: '約 12 分',
+            type: 'spot'
+          },
+          {
+            time: '11:13',
+            name: '神戶麵包超人兒童博物館 & 購物商場',
+            query: '神戶麵包超人兒童博物館 Kobe Anpanman Children Museum',
+            stay: '停留 2 小時',
+            nextDrive: '約 10 分',
+            type: 'spot'
+          },
+          {
+            time: '13:24',
+            name: '神戶須磨海洋世界',
+            query: '神戶須磨海洋世界 Kobe Suma Sea World',
+            stay: '停留 2 小時',
+            nextDrive: '約 17 分',
+            note: '原須磨海濱水族園，已改建更名',
+            type: 'spot'
+          },
+          {
+            time: '15:41',
+            name: '神戶港灣樂園 umie MOSAIC',
+            query: '神戶港灣樂園 umie MOSAIC Kobe Harborland',
+            stay: '停留 3 小時',
+            nextDrive: '約 4 分',
+            type: 'spot'
+          },
+          {
+            time: '18:46',
+            name: '神戶美利堅公園東方酒店（入住）',
+            query: '神戶美利堅公園東方酒店 Kobe Meriken Park Oriental Hotel',
+            stay: '當晚住宿',
+            nextDrive: null,
+            type: 'hotel'
+          }
+        ]
+      },
+      {
+        id: 'd6',
+        tabLabel: 'D6 10/1',
+        dayTitle: 'Day 6｜10/1（五）',
+        area: '神戶市區',
+        hotel: '神戶美利堅公園東方酒店',
+        summary: '生田神社 → 神戶動物王國 → AEON MALL → 海洋博物館 → 三宮',
+        stops: [
+          {
+            time: '08:00',
+            name: '神戶美利堅公園東方酒店 出發',
+            query: '神戶美利堅公園東方酒店 Kobe Meriken Park Oriental Hotel',
+            stay: '出發',
+            nextDrive: '約 10 分',
+            type: 'hotel'
+          },
+          {
+            time: '08:10',
+            name: '生田神社',
+            query: '生田神社 Ikuta Shrine Kobe',
+            stay: '停留 1 小時',
+            nextDrive: '約 16 分',
+            type: 'spot'
+          },
+          {
+            time: '09:26',
+            name: '神戶動物王國',
+            query: '神戶動物王國 Kobe Animal Kingdom',
+            stay: '停留 4 小時',
+            nextDrive: '約 15 分',
+            note: '提醒：平日多為 10:00 開門',
+            type: 'spot'
+          },
+          {
+            time: '13:41',
+            name: 'AEON MALL Kobe Minami',
+            query: 'AEON MALL Kobe Minami',
+            stay: '停留 1 小時 40 分',
+            nextDrive: '約 11 分',
+            type: 'spot'
+          },
+          {
+            time: '15:33',
+            name: '神戶海洋博物館',
+            query: '神戶海洋博物館 Kobe Maritime Museum',
+            stay: '停留 1 小時',
+            nextDrive: '約 7 分',
+            type: 'spot'
+          },
+          {
+            time: '16:41',
+            name: '神戶三宮中心街',
+            query: '神戶三宮中心街 Sannomiya Center Gai',
+            stay: '停留 2 小時',
+            nextDrive: '約 8 分',
+            type: 'spot'
+          },
+          {
+            time: '18:49',
+            name: '返回 神戶美利堅公園東方酒店',
+            query: '神戶美利堅公園東方酒店 Kobe Meriken Park Oriental Hotel',
+            stay: '當晚住宿',
+            nextDrive: null,
+            type: 'hotel'
+          }
+        ]
+      },
+      {
+        id: 'd7',
+        tabLabel: 'D7 10/2',
+        dayTitle: 'Day 7｜10/2（六）',
+        area: '神戶 → 返程',
+        hotel: '返程回家',
+        summary: '神戶美利堅公園東方酒店出發 → 神戶機場還車與報到搭機',
+        stops: [
+          {
+            time: '09:30',
+            name: '神戶美利堅公園東方酒店 出發',
+            query: '神戶美利堅公園東方酒店 Kobe Meriken Park Oriental Hotel',
+            stay: '退房出發',
+            nextDrive: '實際開車約 15–20 分',
+            type: 'hotel'
+          },
+          {
+            time: '09:50',
+            name: '神戶機場（還車與報到搭機）',
+            query: '神戶機場 Kobe Airport',
+            stay: '還車＆登機',
+            nextDrive: null,
+            note: '原行程 App 誤設步行，實際自駕僅需約 15–20 分鐘',
+            type: 'transport'
+          }
+        ]
+      }
+    ];
+
+    // 四間住宿飯店清單
+    const hotelsData = [
+      {
+        nights: 'Day 1 – Day 2（2 晚）',
+        area: '大阪心齋橋',
+        name: 'Sarasa Hotel Sinsaibashi',
+        query: 'Sarasa Hotel Sinsaibashi Osaka'
+      },
+      {
+        nights: 'Day 3（1 晚）',
+        area: '京都烏丸五條',
+        name: '京都普瑞利亞飯店 京都烏丸五條',
+        query: '京都普瑞利亞飯店 京都烏丸五條'
+      },
+      {
+        nights: 'Day 4（1 晚）',
+        area: '大阪箕面',
+        name: '大江戶溫泉物語 Premium 箕面觀光飯店',
+        query: '大江戶溫泉物語 Premium 箕面觀光飯店'
+      },
+      {
+        nights: 'Day 5 – Day 6（2 晚）',
+        area: '神戶美利堅公園',
+        name: '神戶美利堅公園東方酒店',
+        query: '神戶美利堅公園東方酒店 Kobe Meriken Park Oriental Hotel'
+      }
+    ];
+
+    // 行前注意事項
+    const remindersData = [
+      {
+        title: '須磨水族園已更名',
+        desc: '第 5 天「神戶市立須磨海濱水族園」已改建並更名為「神戶須磨海洋世界（Kobe Suma Sea World）」，導航與購票請搜尋新名稱。'
+      },
+      {
+        title: '第 7 天前往機場車程',
+        desc: '原行程 App 顯示步行 2 小時 12 分，實際從神戶美利堅公園東方酒店開車至神戶機場僅約 15–20 分鐘。'
+      },
+      {
+        title: '部分景點平日 10:00 開門',
+        desc: '海遊館（第 2 天）與神戶動物王國（第 6 天）平日多為 10:00 營業，表列抵達時間略早，可視現場狀況彈性調整。'
+      },
+      {
+        title: '錦市場傍晚收攤提醒',
+        desc: '第 3 天錦市場於 16:30 後部分攤商會陸續收攤，建議視當天進度斟酌停留時間或微調順序。'
+      },
+      {
+        title: '用餐與停車時間緩衝',
+        desc: '表列時間為純車程與景點停留，尚未計入三餐、市區尋找停車場及取還車時間（特別是第 3 天跨大阪、奈良、京都節奏較緊湊）。'
+      }
+    ];
+
+    // 標籤設定
+    const tabs = [
+      { id: 'overview', label: '總覽' },
+      ...itineraryData.map(d => ({ id: d.id, label: d.tabLabel })),
+      { id: 'info', label: '住宿＆提醒' }
+    ];
+
+    let activeTab = 'overview';
+    let toastTimer = null;
+
+    // 產生 Google Maps 搜尋導航連結
+    function getMapsUrl(query) {
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+    }
+
+    // 顯示 Toast 提示
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2200);
+    }
+
+    // 複製文字到剪貼簿（使用 execCommand 確保 iFrame 與行動裝置相容）
+    function copyText(text, successMsg = '已複製到剪貼簿') {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.select();
+        textarea.setSelectionRange(0, 99999);
+        const ok = document.execCommand('copy');
+        document.body.removeChild(textarea);
+        if (ok) {
+          showToast(successMsg);
+        } else {
+          showToast('複製失敗，請手動選取複製');
+        }
+      } catch (e) {
+        showToast('複製失敗，請手動選取複製');
+      }
+    }
+
+    // 切換標籤
+    function selectTab(tabId) {
+      activeTab = tabId;
+      renderTabs();
+      renderContent();
+      // 滾動頂部以方便閱讀（保留總覽卡下方位置）
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 渲染置頂標籤列
+    function renderTabs() {
+      const container = document.getElementById('tab-container');
+      container.innerHTML = tabs.map(tab => {
+        const isActive = tab.id === activeTab;
+        return `
+          <button
+            type="button"
+            onclick="selectTab('${tab.id}')"
+            data-tab="${tab.id}"
+            class="shrink-0 px-3.5 py-2 rounded-xl text-sm font-medium transition-all duration-200 ${
+              isActive
+                ? 'bg-indigoDeep text-white shadow-sm'
+                : 'bg-white text-ink/80 border border-line hover:bg-indigoDeep/5'
+            }"
+          >
+            ${tab.label}
+          </button>
+        `;
+      }).join('');
+
+      // 自動將選中的標籤捲動至可視範圍中央
+      const activeBtn = container.querySelector(`[data-tab="${activeTab}"]`);
+      if (activeBtn) {
+        activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+    }
+
+    // 渲染「總覽」分頁
+    function renderOverview() {
+      const cardsHtml = itineraryData.map(day => `
+        <button
+          type="button"
+          onclick="selectTab('${day.id}')"
+          class="w-full text-left bg-white rounded-2xl p-4 border border-line shadow-sm hover:border-indigoDeep/40 active:scale-[0.99] transition-all"
+        >
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-sm font-bold text-indigoDeep">${day.dayTitle}</span>
+            <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-brickLight text-brick">
+              ${day.area}
+            </span>
+          </div>
+          <p class="text-sm text-ink/85 leading-relaxed mb-2.5">
+            ${day.summary}
+          </p>
+          <div class="flex items-center justify-between text-xs text-muted pt-2 border-t border-line/60">
+            <span class="truncate pr-2">🏨 ${day.hotel}</span>
+            <span class="text-indigoDeep font-semibold shrink-0">查看詳情 →</span>
+          </div>
+        </button>
+      `).join('');
+
+      return `
+        <div class="space-y-3 animate-fade-in">
+          <div class="flex items-center justify-between px-1">
+            <h2 class="text-base font-bold text-indigoDeep">7 天行程快速總覽</h2>
+            <span class="text-xs text-muted">點擊任一天查看時間軸</span>
+          </div>
+          ${cardsHtml}
+
+          <!-- 快速前往住宿與提醒 -->
+          <button
+            type="button"
+            onclick="selectTab('info')"
+            class="w-full bg-brickLight border border-brick/25 rounded-2xl p-4 text-left flex items-center justify-between active:scale-[0.99] transition-all"
+          >
+            <div>
+              <div class="text-sm font-bold text-brick mb-0.5">🏨 住宿清單與行前重要提醒</div>
+              <div class="text-xs text-ink/75">一鍵複製飯店名稱、更名與營業時間注意事項</div>
+            </div>
+            <span class="text-brick font-bold text-lg pl-2">→</span>
+          </button>
+        </div>
+      `;
+    }
+
+    // 渲染單日行程時間軸
+    function renderDay(day) {
+      const stopsHtml = day.stops.map((stop, idx) => {
+        const badgeColor = stop.type === 'hotel'
+          ? 'bg-indigoDeep/10 text-indigoDeep'
+          : stop.type === 'transport'
+            ? 'bg-amber-100 text-amber-800'
+            : 'bg-brickLight text-brick';
+
+        const icon = stop.type === 'hotel' ? '🏨' : stop.type === 'transport' ? '✈️' : '📍';
+
+        return `
+          <div class="relative pl-6">
+            <!-- 時間軸左側線條與圓點 -->
+            ${idx !== day.stops.length - 1 ? '<div class="absolute left-[9px] top-6 bottom-[-20px] w-0.5 bg-line"></div>' : ''}
+            <div class="absolute left-0 top-4 w-5 h-5 rounded-full border-2 border-washi shadow-sm flex items-center justify-center ${
+              stop.type === 'hotel' ? 'bg-indigoDeep' : 'bg-brick'
+            }">
+              <div class="w-1.5 h-1.5 rounded-full bg-white"></div>
+            </div>
+
+            <!-- 景點卡片 -->
+            <div class="bg-white rounded-2xl p-4 border border-line shadow-sm">
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-base font-bold text-indigoDeep tabular-nums">${stop.time}</span>
+                  <span class="text-xs font-medium px-2 py-0.5 rounded-md ${badgeColor}">
+                    ${stop.stay}
+                  </span>
+                </div>
+              </div>
+
+              <h3 class="text-base font-bold text-ink leading-snug mb-2">
+                <span class="mr-1">${icon}</span>${stop.name}
+              </h3>
+
+              ${stop.note ? `
+                <div class="text-xs text-brick bg-brickLight/80 rounded-lg px-2.5 py-1.5 mb-3 font-medium">
+                  ⚠️ ${stop.note}
+                </div>
+              ` : ''}
+
+              <div class="flex items-center gap-2 pt-1">
+                <a
+                  href="${getMapsUrl(stop.query)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex-1 inline-flex items-center justify-center gap-1.5 bg-indigoDeep hover:bg-indigoSoft text-white text-xs sm:text-sm font-medium py-2.5 px-3 rounded-xl transition-colors"
+                >
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                  </svg>
+                  開啟 Google Maps 導航
+                </a>
+              </div>
+            </div>
+
+            <!-- 下一段預估車程 -->
+            ${stop.nextDrive ? `
+              <div class="my-2.5 ml-2 inline-flex items-center gap-1.5 text-xs font-medium text-muted bg-white/80 border border-line/80 px-3 py-1 rounded-full">
+                <span>🚗</span>
+                <span>前往下一站車程：${stop.nextDrive}</span>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="animate-fade-in">
+          <!-- 當日標題列 -->
+          <div class="bg-white rounded-2xl p-4 border border-line shadow-sm mb-4 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-semibold text-brick mb-0.5">${day.area}</div>
+              <h2 class="text-lg font-bold text-indigoDeep">${day.dayTitle}</h2>
+            </div>
+            <div class="text-right">
+              <div class="text-[11px] text-muted">當晚住宿</div>
+              <div class="text-xs font-semibold text-ink max-w-[140px] truncate">${day.hotel}</div>
+            </div>
+          </div>
+
+          <!-- 時間軸卡片 -->
+          <div class="space-y-3">
+            ${stopsHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    // 渲染「住宿＆提醒」分頁
+    function renderInfo() {
+      const hotelsHtml = hotelsData.map(h => `
+        <div class="bg-white rounded-2xl p-4 border border-line shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-xs font-bold text-brick bg-brickLight px-2.5 py-0.5 rounded-full">${h.nights}</span>
+            <span class="text-xs text-muted">${h.area}</span>
+          </div>
+          <h3 class="text-base font-bold text-indigoDeep mb-3">${h.name}</h3>
+          <div class="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onclick="copyText('${h.name.replace(/'/g, "\\'")}', '已複製飯店名稱')"
+              class="inline-flex items-center justify-center gap-1.5 bg-washi hover:bg-line/50 text-ink border border-line text-xs sm:text-sm font-medium py-2.5 px-3 rounded-xl transition-colors"
+            >
+              📋 複製名稱
+            </button>
+            <a
+              href="${getMapsUrl(h.query)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-1.5 bg-indigoDeep hover:bg-indigoSoft text-white text-xs sm:text-sm font-medium py-2.5 px-3 rounded-xl transition-colors"
+            >
+              📍 導航前往
+            </a>
+          </div>
+        </div>
+      `).join('');
+
+      const remindersHtml = remindersData.map(r => `
+        <div class="bg-white rounded-2xl p-4 border border-line shadow-sm flex gap-3">
+          <div class="w-1.5 rounded-full bg-brick shrink-0"></div>
+          <div>
+            <h3 class="text-sm font-bold text-indigoDeep mb-1">${r.title}</h3>
+            <p class="text-xs sm:text-sm text-ink/80 leading-relaxed">${r.desc}</p>
+          </div>
+        </div>
+      `).join('');
+
+      return `
+        <div class="space-y-6 animate-fade-in">
+          <section class="space-y-3">
+            <h2 class="text-base font-bold text-indigoDeep px-1 flex items-center gap-1.5">
+              <span>🏨</span> 住宿飯店清單（共 4 間）
+            </h2>
+            ${hotelsHtml}
+          </section>
+
+          <section class="space-y-3">
+            <h2 class="text-base font-bold text-indigoDeep px-1 flex items-center gap-1.5">
+              <span>⚠️</span> 行前注意事項
+            </h2>
+            ${remindersHtml}
+          </section>
+        </div>
+      `;
+    }
+
+    // 渲染主內容區
+    function renderContent() {
+      const main = document.getElementById('main-content');
+      if (activeTab === 'overview') {
+        main.innerHTML = renderOverview();
+      } else if (activeTab === 'info') {
+        main.innerHTML = renderInfo();
+      } else {
+        const day = itineraryData.find(d => d.id === activeTab);
+        if (day) {
+          main.innerHTML = renderDay(day);
+        }
+      }
+    }
+
+    // 初始化
+    document.addEventListener('DOMContentLoaded', () => {
+      renderTabs();
+      renderContent();
+    });
+  </script>
+</body>
+</html>
